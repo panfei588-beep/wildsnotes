@@ -1,0 +1,46 @@
+sequenceDiagram
+    autonumber
+    actor Owner as 项目运营者
+    participant Repo as GitHub代码仓库
+    participant Host as Cloudflare Pages托管/CDN
+    participant Site as 游戏攻略站
+    participant User as 访客浏览器
+    participant Search as Google搜索/GSC
+    participant Analytics as GA4分析
+    participant Ads as 广告或联盟平台
+
+    rect rgb(245, 248, 255)
+        Note over Owner,Host: 内容发布与站点部署
+        Owner->>Repo: 提交已审核的页面、工具与站点配置
+        Repo-->>Host: 代码变更触发自动构建
+        Host->>Host: 构建静态站点并发布到CDN
+        Host-->>Owner: 返回构建/部署状态
+        User->>Search: 搜索攻略或游戏工具
+        Search-->>User: 展示已收录页面链接
+        User->>Host: 请求页面资源
+        Host-->>User: 返回HTML、CSS、JS及静态资源
+        User->>Site: 使用攻略内容或工具
+        Site-->>User: 呈现页面与交互结果
+    end
+
+    rect rgb(245, 255, 248)
+        Note over Owner,Search: 搜索收录与效果观测
+        Owner->>Search: 验证站点所有权并提交sitemap
+        Search->>Host: 抓取robots、sitemap及公开页面
+        Host-->>Search: 返回允许抓取的页面与资源
+        Search-->>Owner: 提供索引、曝光、点击与查询表现
+        User->>Analytics: 页面加载/行为事件（按隐私配置）
+        Analytics-->>Owner: 汇总访问、设备与页面表现
+        Owner->>Repo: 根据数据修订内容、内链或技术配置
+    end
+
+    rect rgb(255, 249, 240)
+        Note over User,Ads: 变现交互（仅获批并满足政策后启用）
+        Site->>Ads: 请求符合配置的广告/联盟素材
+        Ads-->>User: 向页面返回广告素材或推荐链接
+        User->>Ads: 产生符合政策的展示/点击/转化
+        Ads-->>Owner: 提供报表、审核通知及结算数据
+        Owner->>Owner: 核对收入、成本、流量质量与合规状态
+    end
+
+    Note over Owner,Ads: 访客行为、搜索排名、广告审核与收入均由外部平台决定；不作结果保证，须遵循隐私及平台政策。

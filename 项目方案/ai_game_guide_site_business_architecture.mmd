@@ -1,0 +1,91 @@
+%% AI 游戏攻略站｜商业架构
+%% 可粘贴到 https://mermaid.live 或支持 Mermaid 的编辑器渲染
+%% 对应 draw.io 源文件：ai_game_guide_site_business_architecture.drawio
+
+flowchart TB
+  title["商业本质：用免费攻略与工具承接搜索需求，靠自然流量验证价值，再合规变现"]
+
+  subgraph GOAL["商业目标层"]
+    direction LR
+    G1["搜索需求<br/>攻略 / Build / 任务 / 工具"]
+    G2["内容与工具<br/>一页解决一个意图"]
+    G3["收录与排名<br/>可抓取、可索引、有曝光"]
+    G4["自然访问<br/>真实玩家打开并使用"]
+    G5["合规变现<br/>审核通过后接广告或联盟"]
+    G6["阶段决策<br/>继续 / 调整 / 停止"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6
+  end
+
+  subgraph ACTORS["参与方层"]
+    direction LR
+    P["游戏玩家<br/>提出问题并产生访问"]
+    S["Google 搜索生态<br/>抓取、索引、展示结果"]
+    A["广告主与联盟商家<br/>展示广告或商品推荐"]
+    O["项目运营方<br/>选词、供稿、发布、复盘"]
+  end
+
+  subgraph OFFER["价值供给层"]
+    direction LR
+    H["站点入口与栏目"]
+    C["攻略与资料页"]
+    T["工具型页面<br/>计算器 / 生成器 / 对照表"]
+    R["信任与合规页<br/>关于 / 联系 / 隐私 / 披露"]
+    L["内链与主题簇"]
+  end
+
+  subgraph CAP["经营能力层"]
+    direction LR
+    K1["1 选词与机会评审"]
+    K2["2 内容生产与事实核验"]
+    K3["3 站点交付与技术 SEO"]
+    K4["4 流量观测与迭代"]
+    K5["5 合规变现"]
+    K6["6 阶段决策"]
+    K1 --> K2 --> K3 --> K4 --> K5 --> K6
+    K4 -.->|新需求与缺口回流| K1
+  end
+
+  subgraph CHANNEL["渠道与结算层"]
+    direction LR
+    CH1["获客：Google 自然搜索为主"]
+    CH2["数据：Search Console + Analytics"]
+    CH3["展示广告：低门槛平台或 AdSense"]
+    CH4["联盟：周边 / 设备 / 游戏平台"]
+  end
+
+  subgraph BASE["支撑与治理层"]
+    direction LR
+    B1["域名 / DNS / HTTPS"]
+    B2["代码仓库 / 备份 / 回滚"]
+    B3["静态托管 + CDN"]
+    B4["素材授权 / 隐私 / 广告披露"]
+    B5["账号归属与交接"]
+  end
+
+  GATE["阶段门：机会筛选 → 单站 MVP → 可解释的收录与访问 → 变现资格通过 → 证据支持后再扩页、复制或自动化。证据不足先诊断，仍无改善则调整或停止。排名、审核与收入由外部平台决定，不作结果承诺。"]
+
+  title --> GOAL
+  GOAL --> ACTORS
+  P -->|搜索| S
+  S -->|分发已收录页面| C
+  P -->|访问并使用| H
+  O -->|组织经营动作| K6
+  ACTORS --> OFFER
+  OFFER --> CAP
+  T -->|合规展示| CH3
+  CAP --> CHANNEL
+  CHANNEL --> BASE
+  BASE --> GATE
+  G6 -.->|复盘后回到选词或停止| K1
+
+  classDef demand fill:#FFEDD5,stroke:#EA580C,color:#9A3412
+  classDef search fill:#DBEAFE,stroke:#2563EB,color:#1E40AF
+  classDef money fill:#FEF3C7,stroke:#D97706,color:#92400E
+  classDef ops fill:#F1F5F9,stroke:#64748B,color:#334155
+  classDef plain fill:#FFFFFF,stroke:#64748B,color:#0F172A
+
+  class G1,P,K1 demand
+  class G3,G4,S,L,K3,K4,CH1,CH2 search
+  class G5,A,K5,CH3,CH4,GATE money
+  class G2,G6,O,K2,K6,B1,B2,B3,B4,B5 ops
+  class H,C,T,R plain

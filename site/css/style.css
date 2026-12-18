@@ -1,0 +1,102 @@
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #1d241f;
+  --muted: #5d675f;
+  --line: #ddd6c8;
+  --green: #245c45;
+  --green-soft: #e7f0ea;
+  --gold: #8a6230;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+}
+a { color: var(--green); }
+.wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+nav { display: flex; flex-wrap: wrap; gap: 14px; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a:hover, nav a[aria-current="page"] { color: var(--green); }
+main { padding: 36px 0 56px; }
+.kicker {
+  color: var(--gold);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 8px 0 12px; }
+h2 { margin-top: 32px; }
+.lead { color: var(--muted); font-size: 18px; }
+.card-list, .source-list { padding-left: 18px; }
+.card-list li, .source-list li { margin: 8px 0; }
+.note, .conflict, .sources {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 20px 0;
+}
+.conflict { background: #f8efe2; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.card {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+}
+.card strong { display: block; margin-bottom: 6px; }
+.card span { color: var(--muted); font-size: 15px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 32px;
+  color: var(--muted);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+footer p { margin: 0 0 8px; }
+footer p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .top { flex-direction: column; align-items: flex-start; }
+}
