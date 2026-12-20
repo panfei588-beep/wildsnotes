@@ -1,0 +1,8 @@
+{
+  "name": "wildsnotes",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
